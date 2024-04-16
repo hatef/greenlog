@@ -1,16 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-Hello
-{% for content in context %}
-    {{ content.content }}
-    {% for tag in content.tags.all %}
-        <br>{{ tag.tag }}
-    {% endfor %}
-{% endfor %}
-</body>
-</html>
+{% extends 'primary.html' %}
+{% block header_custom %}
+    <style>
+    .content{
+        max-width: 50%;
+        margin: auto;
+        border: 1px solid #000;
+        padding: 5px;
+    }
+    .content .title{
+        font-size: 16pt;
+        border-bottom: black 1px solid;
+    }
+    </style>
+{% endblock %}
+{% block content %}
+    {% if context %}
+        {% for content in context %}
+            <div class="content">
+            <div class="title">
+                {{ content.title }}
+            </div>
+            <div class="body">
+                {{ content.content }}
+            </div>
+
+            {% for tag in content.tags.all %}
+                <div class="tag">{{ tag.tag }}</div>
+            {% endfor %}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

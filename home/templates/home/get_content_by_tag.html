@@ -1,0 +1,9 @@
+{% extends 'primary.html' %}
+{% block header_custom %}
+
+{% endblock %}
+{% block content %}
+{% for content in context %}
+    {{ content.title }}
+{% endfor %}
+{% endblock %}
