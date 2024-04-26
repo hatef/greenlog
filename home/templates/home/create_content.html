@@ -24,7 +24,8 @@
     </style>
 {% endblock %}
 {% block content %}
-    <form action="/content/new">
+    <form action="{% url 'home:new' %}" method="post">
+    {% csrf_token %}
     <p><input type="text" name="title" id="" class="m-txtfld"></p>
 
         <p><textarea name="content" id="" cols="30" rows="10" class="textarea"></textarea></p>

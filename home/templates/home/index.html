@@ -1,33 +1,29 @@
 {% extends 'primary.html' %}
-{% block header_custom %}
-    <style>
-    .content{
-        max-width: 50%;
-        margin: auto;
-        border: 1px solid #000;
-        padding: 5px;
-    }
-    .content .title{
-        font-size: 16pt;
-        border-bottom: black 1px solid;
-    }
-    </style>
-{% endblock %}
-{% block content %}
-    {% if context %}
-        {% for content in context %}
-            <div class="content">
-            <div class="title">
-                {{ content.title }}
-            </div>
-            <div class="body">
-                {{ content.content }}
-            </div>
 
-            {% for tag in content.tags.all %}
-                <div class="tag">{{ tag.tag }}</div>
-            {% endfor %}
-            </div>
-        {% endfor %}
+{% block content %}
+
+    <ul role="list" class="divide-y divide-gray-100">
+ {% if context %}
+        {% for content in context %}
+  <li class="flex justify-between gap-x-6 py-5 ">
+    <div class="flex min-w-0 gap-x-4">
+
+      <div class="min-w-0 flex-auto">
+        <p class="text-sm font-semibold leading-6 text-gray-900"> <a class="locs" href="{% url "home:detail" content.id %}">{{ content.title }} </a></p>
+        <p class="mt-1 truncate text-xs leading-5 text-gray-500"> {{ content.content | truncatechars:50 }}</p>
+      </div>
+    </div>
+    <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end">
+      <p class="text-sm leading-6 text-gray-900"><a class="action" href="{% url "home:update_form" content.id %}">Edit</a></p>
+      <p class="mt-1 text-xs leading-5 text-red-500">Delete </p>
+    </div>
+  </li>
+     {% endfor %}
     {% endif %}
+
+
+  </li>
+</ul>
+
+
 {% endblock %}
