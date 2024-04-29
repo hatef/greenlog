@@ -10,4 +10,5 @@ urlpatterns = [
     path("content/<int:content_id>/update/form", views.update_content_view, name="update_form"),
     path("content/<int:pk>/view", views.DetailView.as_view(), name='detail'),
     path("content/<str:tag>/view", views.get_content_by_tag, name='tag'),
+    path("content/delete", views.delete_content_by_id, name='delete'),
 ]

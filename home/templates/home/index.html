@@ -15,7 +15,12 @@
     </div>
     <div class="hidden shrink-0 sm:flex sm:flex-col sm:items-end">
       <p class="text-sm leading-6 text-gray-900"><a class="action" href="{% url "home:update_form" content.id %}">Edit</a></p>
-      <p class="mt-1 text-xs leading-5 text-red-500">Delete </p>
+      <p class="mt-1 text-xs leading-5 text-red-500">
+        <form action="{% url "home:delete" %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ content.id }}">
+        <input type="submit" value="Delete">
+    </form> </p>
     </div>
   </li>
      {% endfor %}
@@ -24,6 +29,20 @@
 
   </li>
 </ul>
+<div class="pagination">
+   {% if page_obj.has_previous %}
+            <a href="?page=1">&laquo; First</a>&nbsp;
+            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+{% for page in page_obj.paginator.page_range %}
+    <a href="?page={{ page }}">{{ page }}</a>
 
+{% endfor %}
+   {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>&nbsp;
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+        {% endif %}
+
+</div>
 
 {% endblock %}

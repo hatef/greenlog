@@ -6,6 +6,7 @@ from django.views import generic
 class IndexView(generic.ListView):
     template_name = "home/index.html"
     context_object_name = "context"
+    paginate_by = 2
 
     def get_queryset(self):
         return Content.objects.order_by("-created")[:5]
@@ -25,7 +26,7 @@ def create_content(request):
     context.title = request.POST['title']
     context.content = request.POST['content']
     context.save()
-    return HttpResponse("asd")
+    return redirect("home:main")
 
 
 def update_content_view(request, content_id):
@@ -46,3 +47,10 @@ def get_content_by_tag(request, tag):
         tags__tag=tag
     )
     return render(request, "home/get_content_by_tag.html", {"context": context})
+
+
+def delete_content_by_id(request):
+    content_id = request.POST["id"]
+    content = Content.objects.get(pk=int(content_id))
+    content.delete()
+    return redirect("home:main")
